@@ -14,6 +14,19 @@ one forecast text (275 characters, within the 280-character limit) to
 
 > $49,850 BTC/USD at 21:00 WIB (14:00 UTC), 5 Dec 2026. BTC fell from $59,696 (1 Dec) to ~$51,246 (4 Dec), -10% in a day, breaking the $52,884 realized price; after nine straight days of ETF outflows, momentum points lower. A reclaim of $52,884 before the hour voids this call.
 
+## How the program builds it
+
+The text is not stored as one opaque string. `main.ts` keeps the market
+evidence in an `anchors` table (the 1 Dec close, the 4 Dec spot, the
+$52,884 realized price, the nine days of ETF outflows), then assembles the
+forecast from four segments — the call, the evidence, the path, and the
+risk clause — so every number in the sentence traces back to the anchor it
+cites. The invalidation level is a named constant (the realized price
+itself), the assembled text is checked against the 280-character limit and
+for the presence of the target price, and the program prints its path
+arithmetic to stderr: from ~$51,246, reaching $49,850 is one more leg of
+about −2.7% through the round $50,000 level.
+
 ## Why this number
 
 - **Trend:** BTC closed at $59,696 on 1 Dec (Finnhub/Binance) and slid to
